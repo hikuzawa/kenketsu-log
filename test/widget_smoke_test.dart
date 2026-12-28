@@ -51,15 +51,30 @@ void main() {
     await tester.tap(find.text('バッジ・地図'));
     await tester.pumpAndSettle();
     expect(find.text('バッジ・全国マップ'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('訪問した都道府県マップ'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('訪問した都道府県マップ'), findsOneWidget);
 
     // 4. Navi & Pro tab
     await tester.tap(find.text('献血ナビ'));
     await tester.pumpAndSettle();
     expect(find.text('献血ナビ・設定'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('買い切り ¥600'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.textContaining('買い切り ¥600'), findsOneWidget);
 
     // 5. Widget Guide screen
+    await tester.scrollUntilVisible(
+      find.text('ホーム画面ウィジェット設定ガイド'),
+      -300,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('ホーム画面ウィジェット設定ガイド'));
     await tester.pumpAndSettle();
     expect(find.text('ホーム画面ウィジェット'), findsOneWidget);
