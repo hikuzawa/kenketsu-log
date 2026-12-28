@@ -1,0 +1,47 @@
+name: kenketsu_log
+description: "いのちをつなぐ献血ログ — 献血の記録・貢献度可視化（人型ドット）・バッジ＆47都道府県マップ・次回可能日通知"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.4
+  intl: ^0.20.2
+  url_launcher: ^6.3.1
+  share_plus: ^12.0.1
+  path_provider: ^2.1.5
+  file_picker: ^10.3.8
+  csv: ^6.0.0
+  google_mobile_ads: ^5.1.0
+  app_tracking_transparency: ^2.0.6+1
+  in_app_purchase: ^3.2.3
+  in_app_review: ^2.0.10
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+  home_widget: ^0.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.png
+
+flutter_launcher_icons:
+  ios: true
+  android: false
+  remove_alpha_ios: true
+  image_path: "assets/icon.png"
