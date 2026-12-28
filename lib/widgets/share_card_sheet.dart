@@ -71,7 +71,9 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
       final imp = widget.impact;
       final text =
           '通算 ${imp.totalCount}回（累計 ${imp.totalLiters.toStringAsFixed(1)}L・推定最大${imp.estimatedPeople}人分をサポート）を達成しました！ #献血 #いのちをつなぐ献血ログ';
-      await Share.shareXFiles([XFile(file.path)], text: text);
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path)], text: text),
+      );
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

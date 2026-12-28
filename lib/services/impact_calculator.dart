@@ -179,7 +179,7 @@ class ImpactCalculator {
         badgeColor: const Color(0xFFD97706),
       );
     }
-    return SupporterRank(
+    return const SupporterRank(
       title: '献血ビギナー',
       nextTitle: 'ブロンズ（初回）',
       currentCount: 0,

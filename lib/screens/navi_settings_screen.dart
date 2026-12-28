@@ -50,9 +50,11 @@ class NaviSettingsScreen extends StatelessWidget {
           asCsv ? store.exportRecordsCsv() : store.exportBackupJson();
       final file = File(path);
       await file.writeAsString(content);
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        subject: 'いのちをつなぐ献血ログ バックアップ',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          subject: 'いのちをつなぐ献血ログ バックアップ',
+        ),
       );
     } catch (_) {
       if (context.mounted) {

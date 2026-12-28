@@ -279,12 +279,12 @@ class WidgetGuideScreen extends StatelessWidget {
           const SizedBox(height: 16),
 
           // Setup instructions
-          Card(
+          const Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'ホーム画面にウィジェットを追加する方法',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
