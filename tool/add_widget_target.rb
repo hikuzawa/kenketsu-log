@@ -38,6 +38,12 @@ unless widget_target
     cfg.build_settings['GENERATE_INFOPLIST_FILE'] = 'NO'
     cfg.build_settings['CURRENT_PROJECT_VERSION'] = '$(FLUTTER_BUILD_NUMBER)'
     cfg.build_settings['MARKETING_VERSION'] = '$(FLUTTER_BUILD_NAME)'
+    cfg.build_settings['DEVELOPMENT_TEAM'] = '6GL9NKHVDK'
+    if cfg.name == 'Release' || cfg.name == 'Profile'
+      cfg.build_settings['CODE_SIGN_STYLE'] = 'Manual'
+      cfg.build_settings['CODE_SIGN_IDENTITY'] = 'Apple Distribution'
+      cfg.build_settings['PROVISIONING_PROFILE_SPECIFIER'] = ENV.fetch('WIDGET_PROFILE_NAME', 'KenketsuLog Widget App Store')
+    end
   end
 
   runner_target.add_dependency(widget_target)

@@ -1,12 +1,6 @@
 #include "Generated.xcconfig"
 
-// CI（GitHub Actions）での配布署名。Runnerターゲットにだけ効かせる。
-//
-// これを xcodebuild のコマンドラインで渡すと、Swift Package の
-// ターゲットにまで適用されてしまい
-// 「does not support provisioning profiles」でアーカイブが失敗する。
-// Release.xcconfig は Runner の Release / Profile だけが読むので、ここに書く。
 CODE_SIGN_STYLE = Manual
 DEVELOPMENT_TEAM = 6GL9NKHVDK
-PROVISIONING_PROFILE_SPECIFIER = TimeHack app store
+PROVISIONING_PROFILE_SPECIFIER = KenketsuLog App Store
 CODE_SIGN_IDENTITY = Apple Distribution
