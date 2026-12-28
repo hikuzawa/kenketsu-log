@@ -155,7 +155,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                     itemCount: filtered.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final r = filtered[index];
                       final pref = prefectureByCode(r.prefectureCode);
