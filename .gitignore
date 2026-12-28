@@ -3,7 +3,7 @@
 .env.*
 !.env.example
 secrets/
-data/
+/data/
 .data/
 logs/
 .venv/
