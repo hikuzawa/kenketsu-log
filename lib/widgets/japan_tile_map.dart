@@ -26,8 +26,10 @@ class JapanTileMap extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 3.0;
+        // Account for Container horizontal padding (8*2) + border (1*2) = 18px
+        final innerWidth = (constraints.maxWidth - 18.0).clamp(0.0, 1000.0);
         final tileSize =
-            ((constraints.maxWidth - gap * (_cols - 1)) / _cols).clamp(20.0, 34.0);
+            ((innerWidth - gap * (_cols - 1)) / _cols).floorToDouble().clamp(16.0, 34.0);
         return Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
