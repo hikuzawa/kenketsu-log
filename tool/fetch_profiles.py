@@ -42,18 +42,25 @@ def token() -> str:
 
 
 def get(path: str) -> dict:
-    req = urllib.request.Request(
-        f"https://api.appstoreconnect.apple.com{path}",
-        headers={"Authorization": f"Bearer {token()}"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as res:
-            return json.loads(res.read())
-    except urllib.error.HTTPError as e:
-        sys.exit(
-            f"App Store Connect API returned {e.code}: "
-            f"{e.read().decode('utf-8', 'replace')[:300]}"
+    last_err = None
+    for attempt in range(1, 5):
+        req = urllib.request.Request(
+            f"https://api.appstoreconnect.apple.com{path}",
+            headers={"Authorization": f"Bearer {token()}"},
         )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                return json.loads(res.read())
+        except urllib.error.HTTPError as e:
+            sys.exit(
+                f"App Store Connect API returned {e.code}: "
+                f"{e.read().decode('utf-8', 'replace')[:300]}"
+            )
+        except Exception as e:
+            last_err = e
+            print(f"Network retry {attempt}/4 for {path}: {e}", flush=True)
+            time.sleep(attempt * 3)
+    sys.exit(f"Failed to contact App Store Connect API after retries: {last_err}")
 
 
 def install_profile(

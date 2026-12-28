@@ -45,20 +45,29 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet --timeout 30 --retries 3 pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --timeout 30 --retries 5 pyjwt cryptography
           "$RUNNER_TEMP/venv/bin/python" - <<'PY'
           import os, sys, time, urllib.error, urllib.request, jwt
-          now = int(time.time())
-          token = jwt.encode(
-              {'iss': os.environ['ASC_ISSUER_ID'], 'iat': now, 'exp': now + 600, 'aud': 'appstoreconnect-v1'},
-              os.environ['ASC_PRIVATE_KEY'],
-              algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'], 'typ': 'JWT'},
-          )
-          req = urllib.request.Request(
-              'https://api.appstoreconnect.apple.com/v1/apps?limit=1',
-              headers={'Authorization': 'Bearer ' + token})
-          with urllib.request.urlopen(req, timeout=30) as r:
-              print('App Store Connect auth OK')
+          for attempt in range(1, 5):
+              try:
+                  now = int(time.time())
+                  token = jwt.encode(
+                      {'iss': os.environ['ASC_ISSUER_ID'], 'iat': now, 'exp': now + 600, 'aud': 'appstoreconnect-v1'},
+                      os.environ['ASC_PRIVATE_KEY'],
+                      algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'], 'typ': 'JWT'},
+                  )
+                  req = urllib.request.Request(
+                      'https://api.appstoreconnect.apple.com/v1/apps?limit=1',
+                      headers={'Authorization': 'Bearer ' + token})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      print('App Store Connect auth OK')
+                      sys.exit(0)
+              except urllib.error.HTTPError as e:
+                  sys.exit(f'ASC HTTP {e.code}: {e.read().decode("utf-8", "replace")[:200]}')
+              except Exception as e:
+                  print(f'Retry {attempt}/4: {e}', flush=True)
+                  time.sleep(attempt * 3)
+          sys.exit('ASC connectivity check failed after retries')
           PY
 
       - name: Xcode を選ぶ
@@ -131,11 +140,6 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/venv/bin/python" tool/fetch_profiles.py
 
-      - name: WidgetKit ターゲットと署名設定を Xcode プロジェクトへ適用
-        run: |
-          set -euo pipefail
-          ruby tool/add_widget_target.rb
-
       - name: 書き出しの設定を作る
         run: |
           set -euo pipefail
@@ -196,6 +200,12 @@ jobs:
 
           flutter build ios --release --no-codesign \
             --build-number=$BUILD_NUMBER $DEFINES
+
+      - name: WidgetKit ターゲットと署名設定を Xcode プロジェクトへ適用
+        run: |
+          set -euo pipefail
+          ruby -e "require 'xcodeproj'" 2>/dev/null || gem install --no-document xcodeproj
+          ruby tool/add_widget_target.rb
 
       - name: アーカイブを作る
         working-directory: ios

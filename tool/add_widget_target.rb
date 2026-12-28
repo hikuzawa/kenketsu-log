@@ -36,6 +36,8 @@ unless widget_target
     cfg.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
     cfg.build_settings['TARGETED_DEVICE_FAMILY'] = '1,2'
     cfg.build_settings['GENERATE_INFOPLIST_FILE'] = 'NO'
+    cfg.build_settings['SKIP_INSTALL'] = 'YES'
+    cfg.build_settings['LD_RUNPATH_SEARCH_PATHS'] = '$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks'
     cfg.build_settings['CURRENT_PROJECT_VERSION'] = '$(FLUTTER_BUILD_NUMBER)'
     cfg.build_settings['MARKETING_VERSION'] = '$(FLUTTER_BUILD_NAME)'
     cfg.build_settings['DEVELOPMENT_TEAM'] = '6GL9NKHVDK'
