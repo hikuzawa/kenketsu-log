@@ -94,7 +94,7 @@ void main() {
     expect(find.text('ホーム画面ウィジェット'), findsOneWidget);
     expect(find.text('小サイズ（2×2）'), findsOneWidget);
     expect(find.text('中サイズ（4×2）'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     // 6. Quick Record modal via FAB
