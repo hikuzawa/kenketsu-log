@@ -17,7 +17,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>いのちをつなぐ献血ログ</string>
+	<string>KenketsuLog</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -53,6 +53,8 @@
 	<false/>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>アプリの無料提供を継続するため、お客様に関連性の高い広告を表示する目的で使用されます。許可しない場合もすべての記録・バッジ機能をご利用いただけます。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>バックアップファイルの選択やシェア画像の保存のためにフォトライブラリを使用する場合があります。</string>
 	<!-- AdMob App ID: replace with production ca-app-pub-2605108020912009~... once registered in AdMob -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3940256099942544~1458002511</string>

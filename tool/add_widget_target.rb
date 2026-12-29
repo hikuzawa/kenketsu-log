@@ -30,6 +30,16 @@ runner_target.build_configurations.each do |cfg|
   cfg.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'Runner/Runner.entitlements'
 end
 
+# Ensure Runner includes Runner/PrivacyInfo.xcprivacy in its Resources build phase
+runner_group = project.main_group.find_subpath('Runner', false)
+if runner_group && File.exist?(File.join(ios_dir, 'Runner', 'PrivacyInfo.xcprivacy'))
+  runner_priv = runner_group.files.find { |f| f.path == 'PrivacyInfo.xcprivacy' } ||
+                runner_group.new_reference('PrivacyInfo.xcprivacy')
+  unless runner_target.resources_build_phase.files_references.include?(runner_priv)
+    runner_target.resources_build_phase.add_file_reference(runner_priv)
+  end
+end
+
 widget_name = 'KenketsuWidgetExtension'
 widget_target = project.targets.find { |t| t.name == widget_name }
 unless widget_target
@@ -41,8 +51,10 @@ unless widget_target
   swift_ref = group.new_reference('KenketsuWidget.swift')
   group.new_reference('Info.plist')
   group.new_reference('KenketsuWidget.entitlements')
+  priv_ref = group.new_reference('PrivacyInfo.xcprivacy')
 
   widget_target.source_build_phase.add_file_reference(swift_ref)
+  widget_target.resources_build_phase.add_file_reference(priv_ref)
 
   runner_target.add_dependency(widget_target)
   embed_phase = runner_target.copy_files_build_phases.find { |p| p.name == 'Embed App Extensions' }
